@@ -1,7 +1,7 @@
 Params:
   Avatar: "static/avatar.png"
   Name: "Victoria Cheng"
-  Headline: "Software Developer - Backend & DevOps | Go, PostgreSQL, Kubernetes, Azure | Prev Shopify | LFX Mentee @ CNCF Chaos Mesh"
+  Headline: "Software Developer | Backend & Infra | Go, Python, K8s, Terraform | Shopify Alum | CNCF LFX Mentee"
 
   Socials:
     - Platform: "GitHub"
