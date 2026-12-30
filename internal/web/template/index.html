@@ -24,23 +24,23 @@
   <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Text Version">
   <style>
     :root {
-      /* Colors System - Slate */
-      --color-slate-300: #cbd5e1;
-      --color-slate-500: #64748b;
+      /* Slate */
+      --color-slate-200: #e2e8f0;
+      --color-slate-400: #94a3b8;
+      --color-slate-800: #1e293b;
       --color-slate-900: #0f172a;
       --color-slate-950: #020617;
 
-      /* Colors System - Violet (Accent) */
+      /* Accents */
       --color-violet-400: #a78bfa;
-      --color-violet-700: #6d28d9;
-      --color-violet-900: #4c1d95;
+      --color-violet-500: #8b5cf6;
+      --color-gold-300: #f4c76b;
 
       /* Semantic Mapping */
       --bg-color: var(--color-slate-950);
-      --text-color: var(--color-slate-300);
+      --text-color: var(--color-slate-200);
       --link-bg: var(--color-slate-900);
-      --link-text: var(--color-slate-300);
-      --link-hover-border: var(--color-violet-400);
+      --link-hover-border: color-mix(in srgb, var(--color-violet-500) 30%, transparent);
 
       /* Spacing */
       --spacing-sm: 0.5rem;
@@ -138,7 +138,7 @@
         border-radius: var(--radius-round);
         width: var(--avatar-size);
         aspect-ratio: 1;
-        border: 2px solid var(--color-violet-700);
+        border: 2px solid var(--color-violet-500);
       }
 
       p {
@@ -153,21 +153,27 @@
       }
     }
 
+    a:focus-visible {
+      outline: 2px solid var(--color-gold-300);
+      outline-offset: 3px;
+    }
+
     .social-links .btn {
-      background: var(--color-slate-900);
-      border: 2px solid transparent;
+      background: var(--link-bg);
+      border: 1px solid var(--color-slate-800);
       padding: var(--spacing-sm);
       border-radius: var(--radius);
       transition: var(--transition);
 
       &:hover {
-        border-color: var(--color-violet-400);
+        border-color: var(--link-hover-border);
       }
 
-      img {
+      .social-icon {
         width: var(--icon-size);
         aspect-ratio: 1;
-        filter: invert(44%) sepia(91%) saturate(1253%) hue-rotate(229deg) brightness(101%) contrast(92%);
+        background-color: var(--color-gold-300);
+        mask: var(--icon) center / contain no-repeat;
       }
     }
 
@@ -180,7 +186,7 @@
 
         li {
           background: var(--link-bg);
-          border: 2px solid transparent;
+          border: 1px solid var(--color-slate-800);
           border-radius: var(--radius);
           transition: var(--transition);
           cursor: pointer;
@@ -191,7 +197,6 @@
 
           a {
             padding: var(--spacing-md);
-            color: var(--link-text);
             font-size: var(--font-size-lg);
             font-weight: bold;
             letter-spacing: var(--letter-spacing);
@@ -203,10 +208,10 @@
     footer {
       margin-top: auto;
       padding-block: var(--spacing-lg);
-      border-top: 1px solid var(--color-violet-900);
+      border-top: 1px solid color-mix(in srgb, var(--color-violet-500) 20%, transparent);
 
       p {
-        color: var(--color-slate-500);
+        color: var(--color-slate-400);
         font-size: 0.875rem;
         letter-spacing: 1px;
       }
@@ -225,7 +230,7 @@
         <li>
           <a class="btn" href="{{.URL}}" target="_blank" rel="noopener noreferrer"
             aria-label="Visit me on {{.Platform}}">
-            <img src="{{.Icon}}" alt="{{.Platform}} icon" />
+            <span class="social-icon" aria-hidden="true" style="--icon: url('{{.Icon}}')"></span>
           </a>
         </li>
         {{end}}
