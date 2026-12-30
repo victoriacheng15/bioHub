@@ -22,7 +22,5 @@ Params:
       URL: "https://victoriacheng15.dev/work"
     - Name: "🐧 Personal Site"
       URL: "https://victoriacheng15.dev/"
-    - Name: "🛠️ Engineering Logs"
-      URL: "https://victoriacheng15.dev/tags/retrospective"
     - Name: "👋 About Me"
       URL: "https://victoriacheng15.dev/about"
